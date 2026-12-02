@@ -164,9 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const defaultHtml = (txt) =>
         `<div class="quote-container"><div class="quote-text">${txt}</div></div>`;
       if (dayElement)
-        dayElement.innerHTML = defaultHtml("木漏れ日の下、一頁を捲る。");
+        dayElement.innerHTML = defaultHtml("木漏れ日の下、<br>ページを捲る。");
       if (nightElement)
-        nightElement.innerHTML = defaultHtml("静寂の中、言葉が染みる。");
+        nightElement.innerHTML = defaultHtml("静寂の中、<br>言葉が染みる。");
     }
 
     updateMenuText();
