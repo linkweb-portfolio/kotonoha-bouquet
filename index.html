@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>言の葉ブーケ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="apple-touch-icon.png" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="splash-screen" class="splash-overlay">
+      <div class="splash-content-area">
+        <div class="splash-title">言の葉ブーケ</div>
+        <p class="splash-sub-text">木漏れ日の下、一頁を捲る。</p>
+        <p class="splash-sub-text">静寂の中、言葉が染みる。</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <header class="app-header">
+        <h1>言の葉ブーケ</h1>
+      </header>
+
+      <main class="main-content">
+        <div class="day-element"></div>
+        <div class="night-element"></div>
+      </main>
+
+      <footer class="app-footer">
+        <nav>
+          <div class="nav-item">
+            <button type="button" id="write-menu" class="nav-btn">書く</button>
+          </div>
+          <div class="nav-item">
+            <button type="button" id="shelf-menu" class="nav-btn">本棚</button>
+          </div>
+          <div class="nav-item">
+            <button type="button" id="garden-menu" class="nav-btn">
+              <span id="garden-menu-text">私のブーケ</span>
+            </button>
+          </div>
+        </nav>
+        <small class="copyright">&copy; 2026 Link Web</small>
+      </footer>
+
+      <div
+        id="input-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="input-modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-content">
+          <h2 id="input-modal-title">心に残ったことを書き留める</h2>
+          <div class="modal-body">
+            <div class="form-group">
+              <label id="label-title">本のタイトル</label>
+              <div
+                id="book-title"
+                class="custom-input"
+                contenteditable="true"
+                role="textbox"
+                aria-labelledby="label-title"
+                placeholder="（例）こころ"
+              ></div>
+            </div>
+            <div class="form-group">
+              <label id="label-quote">心に残った一節</label>
+              <div
+                id="book-quote"
+                class="custom-textarea"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-labelledby="label-quote"
+                placeholder="（例）精神的に向上心のないものは馬鹿だ。"
+              ></div>
+            </div>
+            <div class="form-group">
+              <label id="label-thoughts">思い・感じたこと</label>
+              <div
+                id="book-thoughts"
+                class="custom-textarea"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-labelledby="label-thoughts"
+                placeholder="（例）この言葉が胸に刺さった…"
+              ></div>
+            </div>
+          </div>
+          <div class="modal-buttons">
+            <button type="button" id="save-btn" class="btn-outline btn-primary">
+              しおりを挟む
+            </button>
+            <button type="button" id="close-btn" class="btn-outline">
+              そっと閉じる
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="bookshelf-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shelf-modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-content">
+          <h2 id="shelf-modal-title">私の本棚</h2>
+          <div
+            id="diary-list-container"
+            class="modal-body shelf-container"
+          ></div>
+          <div class="modal-buttons">
+            <button type="button" id="close-shelf-btn" class="btn-outline">
+              そっと閉じる
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="garden-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="garden-modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-content">
+          <h2 id="garden-modal-title">私のブーケ</h2>
+          <div id="garden-container" class="modal-body garden-area"></div>
+          <div class="modal-buttons">
+            <button type="button" id="close-garden-btn" class="btn-outline">
+              そっと閉じる
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
